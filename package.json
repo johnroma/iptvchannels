@@ -1,6 +1,6 @@
 {
   "name": "iptvchannels",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "IPTV Channel Management - TanStack Start + Drizzle + Supabase",
   "type": "module",
   "packageManager": "pnpm@10.33.0",
