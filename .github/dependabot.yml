@@ -1,0 +1,12 @@
+# npm version updates are owned by the daily ncu maintenance (Ria Sunn's
+# daily-workspace-dependency-maintenance cron); GitHub security PRs are
+# separate and enabled in repository settings. Verified Dependabot patch/minor
+# PRs are auto-merged by that cron after verification; majors are escalated to
+# John, never auto-merged or deployed by the bot.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
