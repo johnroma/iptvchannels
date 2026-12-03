@@ -5,8 +5,8 @@ details drift from the repo file, the repo file wins.
 
 ## Canonical verification path
 
-`pnpm verify:maintenance` (`scripts/verify-maintenance.sh`) from an isolated
-sibling worktree: pinned pnpm 10.33.0, clean environment, frozen strict-peer
+`pnpm verify:maintenance` (the repo's maintenance verification script) from an
+isolated sibling worktree: pinned pnpm 10.33.0, clean environment, frozen strict-peer
 install, all unit regressions, zero-warning ESLint, both TypeScript projects,
 and a node-server build whose output stays inside the checkout. Never use dev
 hooks, real dotenv files, database/Kodi operations, or shared `srv/` as a

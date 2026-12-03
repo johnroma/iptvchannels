@@ -9,7 +9,7 @@ Applies to work in `/home/john/projects/iptvchannels.workspace/iptvchannels` (Gi
 
 ## Verified dependency maintenance
 
-- Run `pnpm verify:maintenance` (`scripts/verify-maintenance.sh`) from an isolated sibling worktree. It uses the pinned pnpm 10.33.0, a clean environment, a frozen strict-peer install, all unit regressions, zero-warning ESLint, both TypeScript projects, and a node-server build whose output stays inside the checkout.
+- Run `pnpm verify:maintenance` (the repo's maintenance verification script) from an isolated sibling worktree. It uses the pinned pnpm 10.33.0, a clean environment, a frozen strict-peer install, all unit regressions, zero-warning ESLint, both TypeScript projects, and a node-server build whose output stays inside the checkout.
 - Never use dev hooks, real dotenv files, database/Kodi operations, or shared `srv/` as a dependency-verification shortcut.
 - Use npm-check-updates for the root and `packages/ui/package.json`. Keep affected release versions and the owning lockfile in sync.
 - John's no-PR exception covers *tested* dependency maintenance and necessary narrow compatibility repairs — not general production-restart or deployment permission. Preserve legitimate owned guidance files.
