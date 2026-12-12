@@ -3,6 +3,7 @@ import { asc, isNotNull } from "drizzle-orm"
 import { db, channels, channelSchema, channelUpdateSchema } from "~/db"
 import { updateStreamLogic, createStreamLogic } from "./shared"
 import { runKodiSync } from "./kodi"
+import { refreshHomeAssistantChannels } from "./home-assistant-channels"
 import { getActiveChannelsYaml } from "./yaml"
 
 // ─── Channel CRUD (validation wrappers) ─────────────────────
@@ -40,5 +41,9 @@ export const exportActiveChannelsYaml = createServerFn({
 // ─── Kodi Sync (channel-specific) ───────────────────────────
 
 export const syncKodiContentIds = createServerFn({ method: "POST" }).handler(
-  async () => runKodiSync(),
+  async () => {
+    const sync = await runKodiSync()
+    const homeAssistant = await refreshHomeAssistantChannels()
+    return { ...sync, homeAssistant }
+  },
 )

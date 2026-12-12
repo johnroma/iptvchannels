@@ -177,8 +177,13 @@ function RouteComponent() {
     mutationFn: syncKodiContentIds,
     onSuccess: (result) => {
       queryClient.invalidateQueries({ queryKey: ["channels"] })
+      const heading = {
+        refreshed: "Kodi synced and Home Assistant reloaded the channel scripts.",
+        unconfigured: "Kodi channel IDs synced. Home Assistant refresh is unconfigured.",
+        failed: "Kodi synced, but Home Assistant did not confirm the channel reload.",
+      }[result.homeAssistant]
       alert(
-        `Kodi sync complete!\n\n` +
+        `${heading}\n\n` +
           `Total DB channels: ${result.total}\n` +
           `Kodi channels: ${result.kodiChannels}\n` +
           `Matched: ${result.matched}\n` +

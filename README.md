@@ -205,7 +205,12 @@ Important: you must already have a `script.play_channel` in Home Assistant (or a
 
 ## Sync Kodi (optional helper for content_id)
 
-The `Sync Kodi` button populates/refreshes `channels.content_id` by querying Kodi’s JSON-RPC API for the current PVR channel list and matching by name. It exists mainly to make `Export YAML` easier (so you don’t have to enter `content_id` manually).
+The `Sync Kodi` button populates/refreshes `channels.content_id` by querying Kodi’s JSON-RPC API for the current PVR channel list and matching by name. If `HA_CHANNELS_REFRESH_URL` is set in the server environment, the button also POSTs
+to the configured Home Assistant importer after syncing Kodi. Use a private Home
+Assistant `remote_scripts` webhook URL that returns `{"success": true}` only after
+the channel scripts have been reloaded. Keep this URL server-side because it
+contains the webhook secret. The button reports the Home Assistant result
+separately from the Kodi sync counts.
 
 ### What “Sync Kodi” does
 
