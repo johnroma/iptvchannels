@@ -1,5 +1,7 @@
 import { COUNTRY_CODES } from "~/db/validators"
 
+export const M3U_HEADER = "#EXTM3U\n"
+
 export type M3uChannel = {
   tvgId?: string | null
   tvgName: string
@@ -19,7 +21,7 @@ const countryNameByCode = new Map<string, string>(
 )
 
 export function generateM3u(channels: M3uChannel[]): string {
-  let m3u = "#EXTM3U\n"
+  let m3u = M3U_HEADER
 
   for (const channel of channels) {
     if (!channel.streamUrl) continue
