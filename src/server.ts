@@ -10,6 +10,7 @@ import { getActiveStreamsM3u } from "~/server/m3u"
 import { getActiveSeriesM3u } from "~/server/series"
 import { getActiveChannelsYaml } from "~/server/yaml"
 import { runKodiSync } from "~/server/kodi"
+import { M3U_HEADER } from "~/lib/m3u-export"
 import { buildStreamUrl } from "~/lib/stream-url"
 
 const fetch = createStartHandler(defaultStreamHandler)
@@ -86,6 +87,16 @@ export function createServerEntry(entry: ServerEntry): ServerEntry {
       if (request.method === "GET" && pathname === "/series/m3u") {
         const { m3u } = await getActiveSeriesM3u()
         return createM3uResponse(m3u, "series.m3u")
+      }
+
+      if (request.method === "GET" && pathname === "/opus/m3u") {
+        const playlists = await Promise.all([
+          getActiveStreamsM3u("channels"),
+          getActiveStreamsM3u("media"),
+          getActiveSeriesM3u(),
+        ])
+        const entries = playlists.map(({ m3u }) => m3u.slice(M3U_HEADER.length))
+        return createM3uResponse(M3U_HEADER + entries.join(""), "opus.m3u")
       }
 
       const playMatch = pathname.match(/^\/play\/(channels|media)\/([^/]+)$/)
